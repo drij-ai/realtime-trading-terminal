@@ -1,0 +1,63 @@
+[I 261224 10:21:01 live_to_mysql:125] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['3045']}, {'exchangeType': 3, 'tokens': ['532540', '500114']}]
+[W 261224 10:21:11 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 10:21:12 live_to_mysql:163] Session terminated.
+[I 261224 10:58:01 live_to_mysql:125] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['3045']}, {'exchangeType': 3, 'tokens': ['532540', '500114', '500520', '539254']}]
+[W 261224 11:14:39 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 11:14:39 live_to_mysql:163] Session terminated.
+[I 261224 11:23:31 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['3045']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540', '539254']}]
+[I 261224 11:23:34 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['3045']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540', '539254']}]
+[W 261224 11:24:00 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 11:24:01 live_to_mysql:238] Session terminated.
+[I 261224 11:25:50 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['3045']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[I 261224 11:25:53 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['3045']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[W 261224 11:26:03 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 11:26:03 live_to_mysql:238] Session terminated.
+[I 261224 11:29:04 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['3045', '99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[I 261224 11:29:07 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['3045', '99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[W 261224 11:31:14 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 11:31:15 live_to_mysql:238] Session terminated.
+[I 261224 11:32:47 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['3045', '99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[I 261224 11:32:50 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['3045', '99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[W 261224 11:33:53 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 11:33:53 live_to_mysql:238] Session terminated.
+[I 261224 11:34:41 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['3045', '99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500325', '500520', '532540']}]
+[I 261224 11:34:44 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['3045', '99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500325', '500520', '532540']}]
+[W 261224 11:35:10 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 11:35:31 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['3045', '99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500325', '500520', '532540']}]
+[I 261224 11:35:33 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['3045', '99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500325', '500520', '532540']}]
+[W 261224 11:35:41 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 11:35:41 live_to_mysql:238] Session terminated.
+[I 261224 11:35:59 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['3045', '99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[I 261224 11:36:02 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['3045', '99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[W 261224 11:36:08 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 11:36:09 live_to_mysql:238] Session terminated.
+[I 261224 12:15:24 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[I 261224 12:15:26 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[W 261224 12:17:01 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 12:22:05 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[I 261224 12:22:07 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[W 261224 12:23:26 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 12:23:26 live_to_mysql:234] Live feed stopped.
+[I 261224 13:40:47 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[I 261224 13:40:50 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['99926000']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[I 261224 13:45:06 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 2, 'tokens': ['63828']}]
+[I 261224 13:45:48 live_to_mysql:234] Live feed stopped.
+[I 261224 13:45:59 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['99926000']}, {'exchangeType': 2, 'tokens': ['63828']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[I 261224 13:46:00 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['99926000']}, {'exchangeType': 2, 'tokens': ['63828']}, {'exchangeType': 3, 'tokens': ['500114', '500520', '532540']}]
+[I 261224 13:49:56 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['26009']}]
+[I 261224 13:52:32 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 3, 'tokens': ['500325']}]
+[I 261224 14:02:21 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 2, 'tokens': ['58629']}]
+[I 261224 14:02:24 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 2, 'tokens': ['58631']}]
+[I 261224 14:28:53 live_to_mysql:168] Unsubscribing removed tokens: [{'exchangeType': 3, 'tokens': ['500520']}]
+[I 261224 14:29:18 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['99926012', '99926033']}]
+[I 261224 14:29:33 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 3, 'tokens': ['99919000']}]
+[I 261224 14:29:42 live_to_mysql:168] Unsubscribing removed tokens: [{'exchangeType': 3, 'tokens': ['500114']}]
+[I 261224 14:30:04 live_to_mysql:168] Unsubscribing removed tokens: [{'exchangeType': 3, 'tokens': ['500325']}]
+[I 261224 14:30:16 live_to_mysql:168] Unsubscribing removed tokens: [{'exchangeType': 2, 'tokens': ['58631']}]
+[I 261224 14:30:22 live_to_mysql:168] Unsubscribing removed tokens: [{'exchangeType': 2, 'tokens': ['58629']}]
+[W 261224 14:31:27 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261224 14:31:27 live_to_mysql:234] Live feed stopped.
+[I 261224 14:31:35 live_to_mysql:195] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['26009', '99926000', '99926012', '99926033']}, {'exchangeType': 2, 'tokens': ['63828']}, {'exchangeType': 3, 'tokens': ['532540', '99919000']}]
+[I 261224 14:31:37 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 1, 'tokens': ['26009', '99926000', '99926012', '99926033']}, {'exchangeType': 2, 'tokens': ['63828']}, {'exchangeType': 3, 'tokens': ['532540', '99919000']}]
+[I 261224 14:36:37 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 3, 'tokens': ['539985']}]
+[I 261224 14:36:43 live_to_mysql:177] Subscribing new active tokens: [{'exchangeType': 3, 'tokens': ['500290']}]

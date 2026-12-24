@@ -1,0 +1,19 @@
+{
+  "auto_update_enabled": true,
+  "morning_check_time": "08:30",
+  "symbols": [
+    {
+      "symbol": "NIFTY 50",
+      "token": "99926000",
+      "exchange_type": 1,
+      "active": true
+    },
+    {
+      "symbol": "SBIN-EQ",
+      "token": "3045",
+      "exchange_type": 1,
+      "active": true
+    }
+  ],
+  "last_updated": "2026-12-22T15:38:25.748289"
+}

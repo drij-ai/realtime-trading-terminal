@@ -1,0 +1,126 @@
+[E 261222 10:52:28 test_login:35] Error during SmartAPI test: Non-base32 digit found
+    Traceback (most recent call last):
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\test_login.py", line 17, in <module>
+        totp = pyotp.TOTP(TOTP_SECRET).now()
+               ~~~~~~~~~~^^^^^^^^^^^^^
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\venv\Lib\site-packages\pyotp\totp.py", line 51, in __init__
+        super().__init__(s=s, digits=digits, digest=digest, name=name, issuer=issuer)
+        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\venv\Lib\site-packages\pyotp\otp.py", line 40, in __init__
+        self._set_secret(s)
+        ~~~~~~~~~~~~~~~~^^^
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\venv\Lib\site-packages\pyotp\otp.py", line 44, in _set_secret
+        length_bits = len(self.byte_secret()) * 8
+                          ~~~~~~~~~~~~~~~~^^
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\venv\Lib\site-packages\pyotp\otp.py", line 79, in byte_secret
+        decoded = base64.b32decode(secret, casefold=True)
+      File "C:\Program Files\Python313\Lib\base64.py", line 252, in b32decode
+        return _b32decode(_b32alphabet, s, casefold, map01)
+      File "C:\Program Files\Python313\Lib\base64.py", line 234, in _b32decode
+        raise binascii.Error('Non-base32 digit found') from None
+    binascii.Error: Non-base32 digit found
+[E 261222 11:05:54 rest_demo:56] Historic Api failed: Couldn't parse the JSON response received from the server: b'Access denied because of exceeding access rate'
+    Traceback (most recent call last):
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\venv\Lib\site-packages\SmartApi\smartConnect.py", line 230, in _request
+        data = json.loads(r.content.decode("utf8"))
+      File "C:\Program Files\Python313\Lib\json\__init__.py", line 346, in loads
+        return _default_decoder.decode(s)
+               ~~~~~~~~~~~~~~~~~~~~~~~^^^
+      File "C:\Program Files\Python313\Lib\json\decoder.py", line 345, in decode
+        obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Program Files\Python313\Lib\json\decoder.py", line 363, in raw_decode
+        raise JSONDecodeError("Expecting value", s, err.value) from None
+    json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+    
+    During handling of the above exception, another exception occurred:
+    
+    Traceback (most recent call last):
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\rest_demo.py", line 52, in <module>
+        candles = smartApi.getCandleData(historic_params)
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\venv\Lib\site-packages\SmartApi\smartConnect.py", line 465, in getCandleData
+        getCandleDataResponse=self._postRequest("api.candle.data",historicDataParams)
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\venv\Lib\site-packages\SmartApi\smartConnect.py", line 263, in _postRequest
+        return self._request(route, "POST", params)
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\venv\Lib\site-packages\SmartApi\smartConnect.py", line 233, in _request
+        raise ex.DataException("Couldn't parse the JSON response received from the server: {content}".format(
+            content=r.content))
+    SmartApi.smartExceptions.DataException: Couldn't parse the JSON response received from the server: b'Access denied because of exceeding access rate'
+[I 261222 11:10:21 ws_v2_demo:59] WebSocket V2 on open
+[I 261222 11:10:21 ws_v2_demo:53] Ticks (1/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 6664237, 'exchange_timestamp': 1797918021000, 'last_traded_price': 107200, 'subscription_mode_val': 'LTP'}
+[I 261222 11:10:22 ws_v2_demo:53] Ticks (2/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 6665068, 'exchange_timestamp': 1797918022000, 'last_traded_price': 107200, 'subscription_mode_val': 'LTP'}
+[I 261222 11:10:23 ws_v2_demo:53] Ticks (3/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 6665731, 'exchange_timestamp': 1797918023000, 'last_traded_price': 107200, 'subscription_mode_val': 'LTP'}
+[W 261222 11:10:23 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261222 11:10:23 ws_v2_demo:89] Session terminated.
+[I 261222 11:11:28 ws_order_demo:33] OrderUpdate WebSocket started. Waiting 6 seconds to verify connection...
+[I 261222 11:11:28 smartWebSocketOrderUpdate:38] Connection opened
+[I 261222 11:11:28 smartWebSocketOrderUpdate:32] Received message: {"user-id": "AAAZ199449","status-code": "200","order-status": "AB00","error-message": "","orderData": {"variety": "","ordertype": "","ordertag": "","producttype": "","price": 0.0,"triggerprice": 0.0,"quantity": "0","disclosedquantity": "0","duration": "","squareoff": 0.0,"stoploss": 0.0,"trailingstoploss": 0.0,"tradingsymbol": "","transactiontype": "","exchange": "","symboltoken": "","instrumenttype": "","strikeprice": 0.0,"optiontype": "","expirydate": "","lotsize": "0","cancelsize": "0","averageprice": 0.0,"filledshares": "","unfilledshares": "","orderid": "","text": "","status": "","orderstatus": "","updatetime": "","exchtime": "","exchorderupdatetime": "","fillid": "","filltime": "","parentorderid": ""}}
+[I 261222 11:11:35 ws_order_demo:38] Session terminated.
+[E 261222 11:20:53 smartConnect:246] Error occurred while making a POST request to https://apiconnect.angelone.in/gtt-service/rest/secure/angelbroking/gtt/v1/createRule. Error: no Route matched with those values. URL: https://apiconnect.angelone.in/gtt-service/rest/secure/angelbroking/gtt/v1/createRule, Headers: {'Content-type': 'application/json', 'X-ClientLocalIP': '127.0.0.1', 'X-ClientPublicIP': '106.193.147.98', 'X-MACAddress': 'd1:dc:ad:6c:61:0c', 'Accept': 'application/json', 'X-PrivateKey': 'OnIV7fVq', 'X-UserType': 'USER', 'X-SourceID': 'WEB'}, Request: {'tradingsymbol': 'SBIN-EQ', 'symboltoken': '3045', 'exchange': 'NSE', 'producttype': 'DELIVERY', 'transactiontype': 'BUY', 'price': 800, 'qty': 1, 'disclosedqty': 1, 'triggerprice': 800, 'timeperiod': 365}, Response: {'message': 'no Route matched with those values', 'request_id': '26d96a4ad98eb264174a0311b9a83970'}
+[E 261222 11:20:53 rest_demo:79] GTT Rule creation failed: 'data'
+    Traceback (most recent call last):
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\rest_demo.py", line 76, in <module>
+        rule_id = smartApi.gttCreateRule(gtt_create_params)
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\venv\Lib\site-packages\SmartApi\smartConnect.py", line 422, in gttCreateRule
+        return createGttRuleResponse['data']['id']
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+    KeyError: 'data'
+[E 261222 11:20:54 smartConnect:246] Error occurred while making a POST request to https://apiconnect.angelone.in/rest/secure/angelbroking/order/v1/placeOrder. Error: 160.187.70.1 is not a registered IP, please check your registered IP.. URL: https://apiconnect.angelone.in/rest/secure/angelbroking/order/v1/placeOrder, Headers: {'Content-type': 'application/json', 'X-ClientLocalIP': '127.0.0.1', 'X-ClientPublicIP': '106.193.147.98', 'X-MACAddress': 'd1:dc:ad:6c:61:0c', 'Accept': 'application/json', 'X-PrivateKey': 'OnIV7fVq', 'X-UserType': 'USER', 'X-SourceID': 'WEB'}, Request: {'variety': 'NORMAL', 'tradingsymbol': 'SBIN-EQ', 'symboltoken': '3045', 'transactiontype': 'BUY', 'exchange': 'NSE', 'ordertype': 'LIMIT', 'producttype': 'INTRADAY', 'duration': 'DAY', 'price': '800', 'squareoff': '0', 'stoploss': '0', 'quantity': '1'}, Response: {'success': False, 'message': '160.187.70.1 is not a registered IP, please check your registered IP.', 'errorCode': 'AG7002', 'data': ''}
+[E 261222 11:20:54 smartConnect:339] API request failed: {'success': False, 'message': '160.187.70.1 is not a registered IP, please check your registered IP.', 'errorCode': 'AG7002', 'data': ''}
+[E 261222 11:20:55 smartConnect:246] Error occurred while making a POST request to https://apiconnect.angelone.in/rest/secure/angelbroking/order/v1/placeOrder. Error: 160.187.70.1 is not a registered IP, please check your registered IP.. URL: https://apiconnect.angelone.in/rest/secure/angelbroking/order/v1/placeOrder, Headers: {'Content-type': 'application/json', 'X-ClientLocalIP': '127.0.0.1', 'X-ClientPublicIP': '106.193.147.98', 'X-MACAddress': 'd1:dc:ad:6c:61:0c', 'Accept': 'application/json', 'X-PrivateKey': 'OnIV7fVq', 'X-UserType': 'USER', 'X-SourceID': 'WEB'}, Request: {'variety': 'NORMAL', 'tradingsymbol': 'SBIN-EQ', 'symboltoken': '3045', 'transactiontype': 'BUY', 'exchange': 'NSE', 'ordertype': 'LIMIT', 'producttype': 'INTRADAY', 'duration': 'DAY', 'price': '800', 'squareoff': '0', 'stoploss': '0', 'quantity': '1'}, Response: {'success': False, 'message': '160.187.70.1 is not a registered IP, please check your registered IP.', 'errorCode': 'AG7002', 'data': ''}
+[E 261222 11:20:55 smartConnect:355] API request failed: {'success': False, 'message': '160.187.70.1 is not a registered IP, please check your registered IP.', 'errorCode': 'AG7002', 'data': ''}
+[E 261222 11:25:01 smartConnect:246] Error occurred while making a POST request to https://apiconnect.angelone.in/gtt-service/rest/secure/angelbroking/gtt/v1/createRule. Error: no Route matched with those values. URL: https://apiconnect.angelone.in/gtt-service/rest/secure/angelbroking/gtt/v1/createRule, Headers: {'Content-type': 'application/json', 'X-ClientLocalIP': '127.0.0.1', 'X-ClientPublicIP': '106.193.147.98', 'X-MACAddress': 'd1:dc:ad:6c:61:0c', 'Accept': 'application/json', 'X-PrivateKey': 'OnIV7fVq', 'X-UserType': 'USER', 'X-SourceID': 'WEB'}, Request: {'tradingsymbol': 'SBIN-EQ', 'symboltoken': '3045', 'exchange': 'NSE', 'producttype': 'DELIVERY', 'transactiontype': 'BUY', 'price': 800, 'qty': 1, 'disclosedqty': 1, 'triggerprice': 800, 'timeperiod': 365}, Response: {'message': 'no Route matched with those values', 'request_id': 'f5800a41dd5d916384e9006ed0aa0c2d'}
+[E 261222 11:25:01 rest_demo:79] GTT Rule creation failed: 'data'
+    Traceback (most recent call last):
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\rest_demo.py", line 76, in <module>
+        rule_id = smartApi.gttCreateRule(gtt_create_params)
+      File "C:\Users\Dell\OneDrive\Desktop\pythonapi\venv\Lib\site-packages\SmartApi\smartConnect.py", line 422, in gttCreateRule
+        return createGttRuleResponse['data']['id']
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+    KeyError: 'data'
+[E 261222 11:25:03 smartConnect:246] Error occurred while making a POST request to https://apiconnect.angelone.in/rest/secure/angelbroking/order/v1/placeOrder. Error: 160.187.70.1 is not a registered IP, please check your registered IP.. URL: https://apiconnect.angelone.in/rest/secure/angelbroking/order/v1/placeOrder, Headers: {'Content-type': 'application/json', 'X-ClientLocalIP': '127.0.0.1', 'X-ClientPublicIP': '106.193.147.98', 'X-MACAddress': 'd1:dc:ad:6c:61:0c', 'Accept': 'application/json', 'X-PrivateKey': 'OnIV7fVq', 'X-UserType': 'USER', 'X-SourceID': 'WEB'}, Request: {'variety': 'NORMAL', 'tradingsymbol': 'SBIN-EQ', 'symboltoken': '3045', 'transactiontype': 'BUY', 'exchange': 'NSE', 'ordertype': 'LIMIT', 'producttype': 'INTRADAY', 'duration': 'DAY', 'price': '800', 'squareoff': '0', 'stoploss': '0', 'quantity': '1'}, Response: {'success': False, 'message': '160.187.70.1 is not a registered IP, please check your registered IP.', 'errorCode': 'AG7002', 'data': ''}
+[E 261222 11:25:03 smartConnect:339] API request failed: {'success': False, 'message': '160.187.70.1 is not a registered IP, please check your registered IP.', 'errorCode': 'AG7002', 'data': ''}
+[E 261222 11:25:03 smartConnect:246] Error occurred while making a POST request to https://apiconnect.angelone.in/rest/secure/angelbroking/order/v1/placeOrder. Error: 160.187.70.1 is not a registered IP, please check your registered IP.. URL: https://apiconnect.angelone.in/rest/secure/angelbroking/order/v1/placeOrder, Headers: {'Content-type': 'application/json', 'X-ClientLocalIP': '127.0.0.1', 'X-ClientPublicIP': '106.193.147.98', 'X-MACAddress': 'd1:dc:ad:6c:61:0c', 'Accept': 'application/json', 'X-PrivateKey': 'OnIV7fVq', 'X-UserType': 'USER', 'X-SourceID': 'WEB'}, Request: {'variety': 'NORMAL', 'tradingsymbol': 'SBIN-EQ', 'symboltoken': '3045', 'transactiontype': 'BUY', 'exchange': 'NSE', 'ordertype': 'LIMIT', 'producttype': 'INTRADAY', 'duration': 'DAY', 'price': '800', 'squareoff': '0', 'stoploss': '0', 'quantity': '1'}, Response: {'success': False, 'message': '160.187.70.1 is not a registered IP, please check your registered IP.', 'errorCode': 'AG7002', 'data': ''}
+[E 261222 11:25:03 smartConnect:355] API request failed: {'success': False, 'message': '160.187.70.1 is not a registered IP, please check your registered IP.', 'errorCode': 'AG7002', 'data': ''}
+[I 261222 12:28:28 ws_v2_demo:59] WebSocket V2 on open
+[I 261222 12:28:29 ws_v2_demo:53] Ticks (1/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10242982, 'exchange_timestamp': 1797922708000, 'last_traded_price': 106700, 'subscription_mode_val': 'LTP'}
+[I 261222 12:28:29 ws_v2_demo:53] Ticks (2/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10243450, 'exchange_timestamp': 1797922709000, 'last_traded_price': 106700, 'subscription_mode_val': 'LTP'}
+[I 261222 12:28:29 ws_v2_demo:53] Ticks (3/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10243792, 'exchange_timestamp': 1797922709000, 'last_traded_price': 106700, 'subscription_mode_val': 'LTP'}
+[W 261222 12:28:29 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261222 12:28:30 ws_v2_demo:89] Session terminated.
+[I 261222 12:30:46 ws_v2_demo:59] WebSocket V2 on open
+[I 261222 12:30:46 ws_v2_demo:53] Ticks (1/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10345774, 'exchange_timestamp': 1797922845000, 'last_traded_price': 106590, 'subscription_mode_val': 'LTP'}
+[I 261222 12:30:46 ws_v2_demo:53] Ticks (2/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10346367, 'exchange_timestamp': 1797922846000, 'last_traded_price': 106590, 'subscription_mode_val': 'LTP'}
+[I 261222 12:30:46 ws_v2_demo:53] Ticks (3/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10346466, 'exchange_timestamp': 1797922846000, 'last_traded_price': 106590, 'subscription_mode_val': 'LTP'}
+[W 261222 12:30:46 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261222 12:30:47 ws_v2_demo:89] Session terminated.
+[I 261222 12:32:54 ws_v2_demo:59] WebSocket V2 on open
+[I 261222 12:32:54 ws_v2_demo:53] Ticks (1/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10444071, 'exchange_timestamp': 1797922974000, 'last_traded_price': 106500, 'subscription_mode_val': 'LTP'}
+[I 261222 12:32:54 ws_v2_demo:53] Ticks (2/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10444384, 'exchange_timestamp': 1797922974000, 'last_traded_price': 106500, 'subscription_mode_val': 'LTP'}
+[I 261222 12:32:55 ws_v2_demo:53] Ticks (3/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10444810, 'exchange_timestamp': 1797922975000, 'last_traded_price': 106500, 'subscription_mode_val': 'LTP'}
+[W 261222 12:32:55 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261222 12:32:56 ws_v2_demo:89] Session terminated.
+[I 261222 12:34:26 ws_v2_demo:59] WebSocket V2 on open
+[I 261222 12:34:26 ws_v2_demo:53] Ticks (1/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10514852, 'exchange_timestamp': 1797923065000, 'last_traded_price': 106500, 'subscription_mode_val': 'LTP'}
+[I 261222 12:34:26 ws_v2_demo:53] Ticks (2/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10515318, 'exchange_timestamp': 1797923066000, 'last_traded_price': 106500, 'subscription_mode_val': 'LTP'}
+[I 261222 12:34:26 ws_v2_demo:53] Ticks (3/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10515518, 'exchange_timestamp': 1797923066000, 'last_traded_price': 106490, 'subscription_mode_val': 'LTP'}
+[W 261222 12:34:26 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261222 12:34:27 ws_v2_demo:89] Session terminated.
+[I 261222 12:36:08 ws_v2_demo:59] WebSocket V2 on open
+[I 261222 12:36:08 ws_v2_demo:53] Ticks (1/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10591292, 'exchange_timestamp': 1797923168000, 'last_traded_price': 106460, 'subscription_mode_val': 'LTP'}
+[I 261222 12:36:09 ws_v2_demo:53] Ticks (2/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10592013, 'exchange_timestamp': 1797923169000, 'last_traded_price': 106460, 'subscription_mode_val': 'LTP'}
+[I 261222 12:36:09 ws_v2_demo:53] Ticks (3/3): {'subscription_mode': 1, 'exchange_type': 1, 'token': '3045', 'sequence_number': 10592170, 'exchange_timestamp': 1797923169000, 'last_traded_price': 106460, 'subscription_mode_val': 'LTP'}
+[W 261222 12:36:09 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[I 261222 12:36:11 ws_v2_demo:89] Session terminated.
+[I 261222 12:36:50 nifty_live_feed:55] WebSocket connected. Subscribing to NIFTY token 99926000...
+[W 261222 12:44:23 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...
+[E 261222 13:53:03 nifty_live_feed:73] WebSocket error: Connection closed
+[W 261222 13:53:03 smartWebSocketV2:342] Connection closed due to max retry attempts reached.
+[E 261222 13:53:03 nifty_live_feed:73] WebSocket error: Connection closed
+[W 261222 13:53:03 smartWebSocketV2:342] Connection closed due to max retry attempts reached.
+[E 261222 13:53:03 nifty_live_feed:73] WebSocket error: Connection closed
+[W 261222 13:53:03 smartWebSocketV2:342] Connection closed due to max retry attempts reached.
+[I 261222 14:14:37 nifty_live_feed:101] Session terminated: True
+[I 261222 15:42:17 live_to_mysql:125] Connected to WebSocketV2. Subscribing: [{'exchangeType': 1, 'tokens': ['99926000', '3045']}]
+[W 261222 15:43:52 smartWebSocketV2:318] Attempting to resubscribe/reconnect (Attempt 1)...

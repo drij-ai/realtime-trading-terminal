@@ -1,0 +1,2 @@
+2026-12-23 14:33:58,619 [INFO] [ALERT] time=2026-12-23T14:33:58.619549 | scrip_master=174743 | active_symbols=2 | today_quotes=0 | today_ticks=0 | issues=no live quotes/ticks recorded today
+2026-12-23 14:35:58,404 [INFO] [OK] time=2026-12-23T14:35:58.404486 | scrip_master=174743 | active_symbols=2 | today_quotes=2 | today_ticks=232 | issues=none
