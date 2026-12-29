@@ -26,7 +26,7 @@ AUTH_TOKEN = session_data["data"]["jwtToken"]
 FEED_TOKEN = smartApi.getfeedToken()
 logger.info("Login & Feed Token ready!")
 
-# 1. Historical Candle Data (no order placement)
+# 1. Historical Candle Data (wrapped in try/except so rate limits never crash live feed)
 time.sleep(2)
 historic_params = {
     "exchange": "NSE",
@@ -35,8 +35,11 @@ historic_params = {
     "fromdate": "2024-02-08 09:15",
     "todate": "2024-02-08 09:30",
 }
-candles = smartApi.getCandleData(historic_params)
-logger.info(f"Historical candles count: {len(candles.get('data') or [])}")
+try:
+    candles = smartApi.getCandleData(historic_params)
+    logger.info(f"Historical candles count: {len(candles.get('data') or [])}")
+except Exception as e:
+    logger.warning(f"Historical candle fetch skipped (rate limit / API error): {e}")
 
 # 2. Live Market Feed via WebSocket V2
 correlation_id = "feed_001"
@@ -79,9 +82,13 @@ sws.on_error = on_error
 sws.on_close = on_close
 
 threading.Thread(target=sws.connect, daemon=True).start()
-done_event.wait(timeout=10)
-if not done_event.is_set():
-    sws.close_connection()
 
-smartApi.terminateSession(CLIENT_CODE)
-logger.info("Session terminated cleanly.")
+try:
+    done_event.wait(timeout=60)
+except KeyboardInterrupt:
+    logger.info("Stopping live feed...")
+finally:
+    if not done_event.is_set():
+        sws.close_connection()
+    smartApi.terminateSession(CLIENT_CODE)
+    logger.info("Session terminated cleanly.")

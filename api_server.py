@@ -4,11 +4,12 @@ import os
 import threading
 import time
 from typing import Any, Dict, List, Optional
+
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
 import mysql.connector
-from dotenv import load_dotenv
+from pydantic import BaseModel, Field
 
 load_dotenv()
 
@@ -63,6 +64,14 @@ def get_db_connection():
     )
 
 
+def _format_updated_at(row: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    if not row:
+        return row
+    if row.get("updated_at") is not None and not isinstance(row["updated_at"], str):
+        row["updated_at"] = row["updated_at"].isoformat()
+    return row
+
+
 def query_all_quotes() -> List[Dict[str, Any]]:
     conn = get_db_connection()
     cur = conn.cursor(dictionary=True)
@@ -87,12 +96,112 @@ def query_all_quotes() -> List[Dict[str, Any]]:
         )
         rows = cur.fetchall()
         for r in rows:
-            if r.get("updated_at") is not None and not isinstance(r["updated_at"], str):
-                r["updated_at"] = r["updated_at"].isoformat()
+            _format_updated_at(r)
         return rows
     finally:
         cur.close()
         conn.close()
+
+
+def _fetch_smartapi_ltp(cur, symbol: str, token: str, exchange_type: int) -> Optional[float]:
+    api_key = os.getenv("ANGEL_API_KEY")
+    client_code = os.getenv("ANGEL_CLIENT_CODE")
+    mpin = os.getenv("ANGEL_MPIN")
+    totp_secret = os.getenv("ANGEL_TOTP_SECRET")
+
+    if not all([api_key, client_code, mpin, totp_secret]):
+        return None
+
+    try:
+        import pyotp
+        from SmartApi import SmartConnect
+
+        exch_map = {1: "NSE", 2: "NFO", 3: "BSE", 4: "BFO", 5: "MCX", 7: "NCDEX"}
+        cur.execute("SELECT exch_seg FROM scrip_master WHERE token = %s LIMIT 1", (token,))
+        sm = cur.fetchone()
+        exchange_str = (sm.get("exch_seg") if sm else None) or exch_map.get(exchange_type, "NSE")
+
+        smart = SmartConnect(api_key=api_key)
+        totp_code = pyotp.TOTP(totp_secret).now()
+        sess = smart.generateSession(client_code, mpin, totp_code)
+        if not sess or not sess.get("status"):
+            return None
+
+        try:
+            ltp_resp = smart.ltpData(exchange_str, symbol, token)
+            fetched_ltp = (ltp_resp or {}).get("data", {}).get("ltp")
+            if fetched_ltp is not None and float(fetched_ltp) > 0:
+                return float(fetched_ltp)
+        finally:
+            try:
+                smart.terminateSession(client_code)
+            except Exception:
+                pass
+    except Exception:
+        return None
+
+    return None
+
+
+def _seed_initial_quote_for_symbol(
+    cur, conn, symbol: str, token: str, exchange_type: int
+) -> Optional[Dict[str, Any]]:
+    cur.execute(
+        """
+        SELECT token, %s AS symbol, exchange_type, ltp, exchange_timestamp, updated_at
+        FROM latest_quotes
+        WHERE token = %s
+        LIMIT 1
+        """,
+        (symbol, token),
+    )
+    existing = cur.fetchone()
+    if existing and existing.get("ltp") is not None and float(existing["ltp"]) > 0:
+        return _format_updated_at(existing)
+
+    cur.execute(
+        """
+        SELECT ltp, exchange_timestamp
+        FROM live_ticks
+        WHERE token = %s AND ltp IS NOT NULL AND ltp > 0
+        ORDER BY id DESC
+        LIMIT 1
+        """,
+        (token,),
+    )
+    tick_row = cur.fetchone()
+    ltp_val: Optional[float] = float(tick_row["ltp"]) if tick_row else None
+    exch_ts = tick_row.get("exchange_timestamp") if tick_row else None
+
+    if ltp_val is None:
+        ltp_val = _fetch_smartapi_ltp(cur, symbol, token, exchange_type)
+
+    if ltp_val is not None and ltp_val > 0:
+        cur.execute(
+            """
+            INSERT INTO latest_quotes (token, exchange_type, ltp, exchange_timestamp)
+            VALUES (%s, %s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+                exchange_type = VALUES(exchange_type),
+                ltp = VALUES(ltp),
+                exchange_timestamp = COALESCE(VALUES(exchange_timestamp), exchange_timestamp)
+            """,
+            (token, exchange_type, ltp_val, exch_ts),
+        )
+        conn.commit()
+
+        cur.execute(
+            """
+            SELECT token, %s AS symbol, exchange_type, ltp, exchange_timestamp, updated_at
+            FROM latest_quotes
+            WHERE token = %s
+            LIMIT 1
+            """,
+            (symbol, token),
+        )
+        return _format_updated_at(cur.fetchone())
+
+    return None
 
 
 @app.get("/health")
@@ -121,7 +230,10 @@ def get_symbols(active_only: bool = True):
             "FROM tracked_symbols ORDER BY id"
         )
         cur.execute(query)
-        return {"symbols": cur.fetchall()}
+        rows = cur.fetchall()
+        for r in rows:
+            _format_updated_at(r)
+        return {"symbols": rows}
     finally:
         cur.close()
         conn.close()
@@ -132,6 +244,9 @@ def add_or_update_symbol(payload: TrackedSymbolCreate):
     conn = get_db_connection()
     cur = conn.cursor(dictionary=True)
     try:
+        clean_symbol = payload.symbol.strip().upper()
+        clean_token = payload.token.strip()
+
         cur.execute(
             """
             INSERT INTO tracked_symbols (symbol, token, exchange_type, is_active)
@@ -141,15 +256,28 @@ def add_or_update_symbol(payload: TrackedSymbolCreate):
                 exchange_type = VALUES(exchange_type),
                 is_active = VALUES(is_active)
             """,
-            (payload.symbol.strip().upper(), payload.token.strip(), payload.exchange_type, payload.is_active),
+            (clean_symbol, clean_token, payload.exchange_type, payload.is_active),
         )
         conn.commit()
+
         cur.execute(
             "SELECT id, symbol, token, exchange_type, is_active, updated_at "
             "FROM tracked_symbols WHERE token = %s",
-            (payload.token.strip(),),
+            (clean_token,),
         )
-        return {"message": "Symbol saved", "symbol": cur.fetchone()}
+        saved_symbol = _format_updated_at(cur.fetchone())
+
+        initial_quote = (
+            _seed_initial_quote_for_symbol(cur, conn, clean_symbol, clean_token, payload.exchange_type)
+            if payload.is_active == 1
+            else None
+        )
+
+        return {
+            "message": "Symbol saved",
+            "symbol": saved_symbol,
+            "initial_quote": initial_quote,
+        }
     finally:
         cur.close()
         conn.close()
@@ -181,7 +309,7 @@ def update_symbol_status(token: str, payload: TrackedSymbolUpdate):
             "FROM tracked_symbols WHERE token = %s",
             (token,),
         )
-        return {"message": "Symbol updated", "symbol": cur.fetchone()}
+        return {"message": "Symbol updated", "symbol": _format_updated_at(cur.fetchone())}
     finally:
         cur.close()
         conn.close()
@@ -196,7 +324,7 @@ def get_scrips_status():
             "SELECT COUNT(*) AS total_scrips, MAX(updated_at) AS last_updated FROM scrip_master"
         )
         row = cur.fetchone() or {"total_scrips": 0, "last_updated": None}
-        return row
+        return _format_updated_at(row)
     finally:
         cur.close()
         conn.close()
@@ -269,7 +397,11 @@ def search_scrips(
 @app.post("/scrips/sync")
 def sync_scrips_now():
     try:
-        from market_feed.load_scrip_master import SCRIP_MASTER_URL, fetch_scrip_master_json, load_scrips_to_mysql
+        from market_feed.load_scrip_master import (
+            SCRIP_MASTER_URL,
+            fetch_scrip_master_json,
+            load_scrips_to_mysql,
+        )
 
         scrips = fetch_scrip_master_json(SCRIP_MASTER_URL)
         load_scrips_to_mysql(scrips)
@@ -282,6 +414,7 @@ def sync_scrips_now():
 def get_all_quotes():
     return {"quotes": query_all_quotes()}
 
+
 @app.websocket("/ws/quotes")
 async def websocket_quotes(websocket: WebSocket):
     await websocket.accept()
@@ -293,7 +426,9 @@ async def websocket_quotes(websocket: WebSocket):
                 snapshot = json.dumps(quotes, default=str)
                 if snapshot != last_snapshot:
                     last_snapshot = snapshot
-                    await websocket.send_text(json.dumps({"type": "quotes", "quotes": quotes}, default=str))
+                    await websocket.send_text(
+                        json.dumps({"type": "quotes", "quotes": quotes}, default=str)
+                    )
             except WebSocketDisconnect:
                 break
             except Exception as exc:
@@ -304,7 +439,6 @@ async def websocket_quotes(websocket: WebSocket):
             await asyncio.sleep(1)
     except WebSocketDisconnect:
         pass
-
 
 
 @app.get("/quotes/{token}")
@@ -334,7 +468,7 @@ def get_quote_by_token(token: str):
         row = cur.fetchone()
         if not row:
             raise HTTPException(status_code=404, detail="Token not found in latest_quotes")
-        return row
+        return _format_updated_at(row)
     finally:
         cur.close()
         conn.close()
